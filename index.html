@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21151b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Synquiss">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Synquiss — My World, My Way</title>
+<style>
+:root{--bg:#171116;--panel:#241820;--panel2:#30202a;--rose:#e6a6bb;--rose2:#f4c8d6;--gold:#d8bd91;--text:#f8edf1;--muted:#bdaab2;--line:#49323e;--green:#a8c9a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#38202d 0,#171116 52%);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:45px;height:45px;border-radius:15px;background:linear-gradient(145deg,#6a344a,#2c1a24);display:grid;place-items:center;color:var(--rose2);font-family:Georgia,serif;font-size:27px;border:1px solid #87536a;box-shadow:0 8px 24px #0005}
+.brand h1{font-family:Georgia,serif;letter-spacing:3px;font-size:17px;margin:0}.brand small{display:block;color:var(--rose);font-size:9px;letter-spacing:2px;margin-top:3px}
+.date{color:var(--muted);font-size:11px;text-align:right}
+.hero{border:1px solid #694253;border-radius:24px;padding:22px;background:linear-gradient(130deg,#452331,#241820 68%);position:relative;overflow:hidden;box-shadow:0 14px 35px #0003}
+.hero:after{content:"✿";position:absolute;right:15px;top:-20px;font-size:130px;color:#e6a6bb14}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}.hero h2{font:italic 32px Georgia,serif;margin:10px 0 7px}.hero p{color:#dbc6ce;font-size:13px;line-height:1.5;max-width:390px;margin:0}
+.quote{color:var(--rose2);font:italic 13px Georgia,serif;margin-top:17px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 12px}.section-head h3{font:22px Georgia,serif;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile,.card{background:linear-gradient(145deg,#30212a,#21171d);border:1px solid var(--line);border-radius:18px;padding:15px}
+.tile{min-height:112px;text-align:left;color:var(--text);transition:.15s}.tile:active{transform:scale(.98)}.tile .ico{font-size:22px}.tile b{display:block;margin-top:10px;font-size:13px}.tile small{color:var(--muted);font-size:10px;display:block;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.stat{background:#1f171c;border:1px solid var(--line);border-radius:15px;padding:12px}.stat strong{font:23px Georgia,serif;color:var(--rose2);display:block}.stat small{font-size:10px;color:var(--muted)}
+.progress{height:7px;background:#49313d;border-radius:20px;overflow:hidden;margin:12px 0 4px}.progress i{height:100%;display:block;background:linear-gradient(90deg,#b86d89,#f1c2d1);width:0}
+.panel{display:none}.panel.active{display:block}.home.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1c141aee;backdrop-filter:blur(18px);border-top:1px solid #4b3440;padding:9px max(10px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+.nav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.nav button{border:0;background:none;color:#a9959e;padding:7px 2px;border-radius:12px;font-size:9px}.nav button span{display:block;font-size:18px;margin-bottom:4px}.nav button.active{color:var(--rose2);background:#432735}
+.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.muted{color:var(--muted)}.small{font-size:11px}
+.item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #49323e}.item:last-child{border:0}.item input[type=checkbox]{accent-color:#d98eaa;width:18px;height:18px;margin-top:1px}.item label{flex:1;font-size:13px;line-height:1.4}.item.done label{text-decoration:line-through;color:#927f88}
+input,textarea,select{width:100%;background:#1a1318;border:1px solid #59404b;color:var(--text);border-radius:12px;padding:12px;outline:none}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--rose)}
+.formrow{display:flex;gap:8px;margin:10px 0}.formrow>*{min-width:0}.primary{background:linear-gradient(120deg,#b96e89,#e5a8bc);color:#24151d;border:0;border-radius:12px;padding:12px 15px;font-weight:700}.ghost{background:#3a2732;color:var(--rose2);border:1px solid #634353;border-radius:12px;padding:10px 12px}
+.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#472b39;color:var(--rose2);font-size:10px}
+textarea.journal{min-height:180px}.empty{color:var(--muted);font-size:12px;padding:14px 0}
+.goal{padding:13px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}
+footer{text-align:center;color:#8f7b84;font-size:10px;padding:25px 0 5px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.hero h2{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="mark">S</div><div><h1>SYNQUISS</h1><small>MY WORLD. MY WAY.</small></div></div><div class="date" id="today"></div></header>
+<section class="home active" id="home">
+<div class="hero"><div class="eyebrow">2027 · THE BECOMING ERA</div><h2>Make room for her.</h2><p>A softer life, stronger habits, bigger goals. Your personal headquarters for beauty, business, school, money and family.</p><div class="quote">“My world, my way. I make the plan, then I live it.”</div></div>
+<div class="stats"><div class="stat"><strong id="taskCount">0</strong><small>Tasks completed</small></div><div class="stat"><strong id="habitCount">0/4</strong><small>Gym days this week</small></div><div class="stat"><strong id="goalCount">0</strong><small>Goals in progress</small></div></div>
+<div class="section-head"><h3>Today’s focus</h3><span id="todayLabel"></span></div>
+<div class="card"><div class="row between"><b style="font:18px Georgia,serif">Daily promises</b><span class="pill" id="dailyProgress">0% complete</span></div><div class="progress"><i id="dailyBar"></i></div><div id="dailyTasks"></div><div class="formrow"><input id="newTask" placeholder="Add a task for today…"><button class="primary" id="addTask">Add</button></div></div>
+<div class="section-head"><h3>Your world</h3><span>Choose a space</span></div>
+<div class="grid">
+<button class="tile" data-go="beauty"><span class="ico">🎀</span><b>Beauty & Self-Care</b><small>Hair, nails, outfits, routines</small></button>
+<button class="tile" data-go="fitness"><span class="ico">🧘🏽‍♀️</span><b>Fitness</b><small>Four gym days, one stronger you</small></button>
+<button class="tile" data-go="school"><span class="ico">📚</span><b>School</b><small>Assignments & study sessions</small></button>
+<button class="tile" data-go="business"><span class="ico">💼</span><b>Business & Content</b><small>Storkcab and your creative work</small></button>
+<button class="tile" data-go="money"><span class="ico">💳</span><b>Money & Credit</b><small>Bills, budget, credit, car fund</small></button>
+<button class="tile" data-go="home-life"><span class="ico">🏡</span><b>Home & Family</b><small>Make home feel like you</small></button>
+</div>
+</section>
+<section class="panel" id="planner"><div class="section-head"><h3>My Planner</h3><span>One step at a time</span></div><div class="card"><div class="row between"><span class="pill">DAILY / WEEKLY</span><span class="small muted">Your schedule</span></div><div id="plannerList"></div><div class="formrow"><input id="plannerInput" placeholder="Add an appointment or task"><button class="primary" id="plannerAdd">Add</button></div></div><div class="section-head"><h3>Weekly rhythm</h3></div><div class="card"><p class="small muted">Use this as a gentle starting point. Move days around to fit real life.</p><div id="weekPlan"></div></div></section>
+<section class="panel" id="goals"><div class="section-head"><h3>My Goals</h3><span>Dream it. Track it.</span></div><div class="card"><div class="formrow"><input id="goalInput" placeholder="A goal I’m working toward…"><button class="primary" id="goalAdd">Add</button></div><div id="goalList"></div></div><div class="section-head"><h3>My affirmations</h3></div><div class="card"><p style="font:italic 19px Georgia,serif;color:var(--rose2)">I can build a beautiful life without rushing my becoming.</p><p class="small muted">I am allowed to grow at a pace that protects my peace.</p></div></section>
+<section class="panel" id="journal"><div class="section-head"><h3>My Journal</h3><span>A little space for me</span></div><div class="card"><label class="small muted" for="journalText">What’s on my mind today?</label><textarea id="journalText" class="journal" placeholder="Today I feel… I’m proud of myself for… Tomorrow I want to…"></textarea><div class="row between" style="margin-top:10px"><span class="small muted" id="savedLabel">Saved on this device</span><button class="primary" id="saveJournal">Save entry</button></div><div class="section-head"><h3>Past entries</h3></div><div id="journalEntries"></div></div></section>
+<section class="panel" id="more"><div class="section-head"><h3>My spaces</h3><span>All the details</span></div><div class="grid">
+<button class="tile" data-go="beauty"><span class="ico">💅🏽</span><b>Beauty calendar</b><small>Hair, nails, skincare, matching sets</small></button>
+<button class="tile" data-go="fitness"><span class="ico">🏋🏽‍♀️</span><b>Gym tracker</b><small>Check off four sessions weekly</small></button>
+<button class="tile" data-go="school"><span class="ico">🎓</span><b>School command center</b><small>Keep assignments moving</small></button>
+<button class="tile" data-go="business"><span class="ico">🚘</span><b>Storkcab HQ</b><small>Business-building checklist</small></button>
+<button class="tile" data-go="money"><span class="ico">💰</span><b>Money & credit</b><small>Pay early and build steadily</small></button>
+<button class="tile" data-go="home-life"><span class="ico">🕯️</span><b>Home & family</b><small>Projects and memories</small></button>
+</div><div id="detailSpace"></div></section>
+<footer>SYNQUISS · MY WORLD, MY WAY · MADE FOR YOUR NEXT CHAPTER</footer>
+</div>
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-tab="home"><span>⌂</span>Home</button><button data-tab="planner"><span>▦</span>Planner</button><button data-tab="goals"><span>✧</span>Goals</button><button data-tab="journal"><span>♡</span>Journal</button><button data-tab="more"><span>☷</span>More</button>
+</div></nav>
+<script>
+const $=id=>document.getElementById(id);
+const key='synquiss-v1';
+let data=JSON.parse(localStorage.getItem(key)||'{}');
+data.tasks??=[];data.planner??=[];data.goals??=[];data.journals??=[];data.habits??={};
+const save=()=>localStorage.setItem(key,JSON.stringify(data));
+const dateKey=()=>new Date().toISOString().slice(0,10);
+const today=new Date();
+$('today').innerHTML=today.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+$('todayLabel').textContent=today.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const dailyDefaults=['Get dressed and make my bed','Schoolwork or focused studying','Work on business or content','Evening reset and journal'];
+function renderTasks(){let html='';[...dailyDefaults.map((t,i)=>({text:t,done:!!data.habits[dateKey()+'-'+i],id:'d'+i})),...data.tasks.filter(t=>t.date===dateKey()).map(t=>({...t,id:'t'+t.id}))].forEach(t=>{html+=`<div class="item ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-task="${t.id}"><label>${esc(t.text)}</label></div>`});$('dailyTasks').innerHTML=html;let all=[...dailyDefaults.map((t,i)=>!!data.habits[dateKey()+'-'+i]),...data.tasks.filter(t=>t.date===dateKey()).map(t=>t.done)];let n=all.filter(Boolean).length,p=Math.round(n/(all.length||1)*100);$('dailyProgress').textContent=p+'% complete';$('dailyBar').style.width=p+'%';$('taskCount').textContent=n}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.addEventListener('change',e=>{if(e.target.matches('[data-task]')){let id=e.target.dataset.task;if(id[0]==='d'){data.habits[dateKey()+'-'+id.slice(1)]=e.target.checked}else{let t=data.tasks.find(x=>'t'+x.id===id);if(t)t.done=e.target.checked}save();renderTasks()}if(e.target.matches('[data-planner]')){let x=data.planner.find(x=>x.id===e.target.dataset.planner);if(x)x.done=e.target.checked;save();renderPlanner()}});
+$('addTask').onclick=()=>{let v=$('newTask').value.trim();if(!v)return;data.tasks.push({id:Date.now(),text:v,date:dateKey(),done:false});$('newTask').value='';save();renderTasks()};
+function renderPlanner(){$('plannerList').innerHTML=data.planner.length?data.planner.map(x=>`<div class="item ${x.done?'done':''}"><input type="checkbox" data-planner="${x.id}" ${x.done?'checked':''}><label>${esc(x.text)}</label><button class="ghost" data-delplanner="${x.id}">×</button></div>`).join(''):'<div class="empty">Your calendar is a blank canvas. Add your first commitment.</div>'}
+$('plannerAdd').onclick=()=>{let v=$('plannerInput').value.trim();if(!v)return;data.planner.push({id:Date.now(),text:v,done:false});$('plannerInput').value='';save();renderPlanner()};
+document.addEventListener('click',e=>{if(e.target.matches('[data-delplanner]')){data.planner=data.planner.filter(x=>x.id!=e.target.dataset.delplanner);save();renderPlanner()}if(e.target.matches('[data-delgoal]')){data.goals=data.goals.filter(x=>x.id!=e.target.dataset.delgoal);save();renderGoals()}if(e.target.matches('[data-gotoggle]')){let g=data.goals.find(x=>x.id==e.target.dataset.gotoggle);if(g)g.done=!g.done;save();renderGoals()}});
+function renderGoals(){$('goalList').innerHTML=data.goals.length?data.goals.map(g=>`<div class="goal row between"><div class="row"><input type="checkbox" data-gotoggle="${g.id}" ${g.done?'checked':''}><span style="${g.done?'text-decoration:line-through;color:#927f88':''}">${esc(g.text)}</span></div><button class="ghost" data-delgoal="${g.id}">×</button></div>`).join(''):'<div class="empty">Your goals will live here. Add one when you’re ready.</div>';$('goalCount').textContent=data.goals.filter(g=>!g.done).length}
+$('goalAdd').onclick=()=>{let v=$('goalInput').value.trim();if(!v)return;data.goals.push({id:Date.now(),text:v,done:false});$('goalInput').value='';save();renderGoals()};
+$('saveJournal').onclick=()=>{let v=$('journalText').value.trim();if(!v)return;data.journals.unshift({date:dateKey(),text:v});save();$('journalText').value='';renderJournals();$('savedLabel').textContent='Entry saved ✨'};
+function renderJournals(){$('journalEntries').innerHTML=data.journals.length?data.journals.map(j=>`<div class="goal"><span class="pill">${j.date}</span><p class="small">${esc(j.text)}</p></div>`).join(''):'<div class="empty">Your reflections will appear here.</div>'}
+const week=[['Monday','Plan the week · gym'],['Tuesday','School focus · business hour'],['Wednesday','Gym · content creation'],['Thursday','Study session · life admin'],['Friday','Gym · family time'],['Saturday','Gym · errands or family fun'],['Sunday','Rest · laundry · weekly reset']];
+$('weekPlan').innerHTML=week.map(x=>`<div class="item"><label><b>${x[0]}</b><br><span class="muted small">${x[1]}</span></label></div>`).join('');
+const spaces={
+beauty:['Beauty & Self-Care',['Hair appointment / maintenance','Nail appointment / maintenance','Plan matching outfit sets','Refresh PJ collection','Skincare and body-care restock']],
+fitness:['Fitness Tracker',['Gym session 1','Gym session 2','Gym session 3','Gym session 4','Stretch and recovery']],
+school:['School Command Center',['Check course announcements','List assignment deadlines','Complete discussion / participation','Focused study session','Review grades and feedback']],
+business:['Business & Content HQ',['Storkcab: define this month’s priority','Storkcab: operations and transportation plan','Create one piece of content','Plan / film / edit content','Review business next steps']],
+money:['Money & Credit',['Review upcoming bills','Pay a bill early when possible','Check credit report / progress','Add to car savings','Review weekly spending']],
+'home-life':['Home & Family',['Choose one room refresh project','Create a small home shopping list','Plan family time','Reset shared spaces','Capture a family memory']]
+};
+function renderSpace(name){let [title,items]=spaces[name];let checks=data['space-'+name]||{};$('detailSpace').innerHTML=`<div class="section-head"><h3>${title}</h3><span>My checklist</span></div><div class="card">${items.map((x,i)=>`<div class="item ${checks[i]?'done':''}"><input type="checkbox" data-space="${name}" data-index="${i}" ${checks[i]?'checked':''}><label>${x}</label></div>`).join('')}</div>`}
+document.addEventListener('change',e=>{if(e.target.matches('[data-space]')){let n=e.target.dataset.space,i=e.target.dataset.index;data['space-'+n]??={};data['space-'+n][i]=e.target.checked;save();renderSpace(n)}});
+function show(tab){document.querySelectorAll('.home,.panel').forEach(x=>x.classList.remove('active'));$(tab).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show('more');renderSpace(b.dataset.go);window.scrollTo(0,0)});
+renderTasks();renderPlanner();renderGoals();renderJournals();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

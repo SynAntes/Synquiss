@@ -1,0 +1,9 @@
+{
+  "name": "Synquiss — My World, My Way",
+  "short_name": "Synquiss",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171116",
+  "theme_color": "#21151b",
+  "description": "Your personal lifestyle planner."
+}
